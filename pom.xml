@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.ado</groupId>
+    <artifactId>ado-testops</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    <name>ADO TestOps — Azure DevOps Full Test Integration</name>
+
+    <properties>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Core -->
+        <selenium.version>4.18.1</selenium.version>
+        <testng.version>7.9.0</testng.version>
+        <rest-assured.version>5.4.0</rest-assured.version>
+
+        <!-- Reporting -->
+        <extentreports.version>5.1.1</extentreports.version>
+
+        <!-- Utilities -->
+        <jackson.version>2.16.1</jackson.version>
+        <log4j.version>2.22.1</log4j.version>
+        <webdrivermanager.version>5.7.0</webdrivermanager.version>
+        <lombok.version>1.18.30</lombok.version>
+        <poi.version>5.2.5</poi.version>
+        <commons-io.version>2.15.1</commons-io.version>
+    </properties>
+
+    <dependencies>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- Selenium WebDriver                              -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>${selenium.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.github.bonigarcia</groupId>
+            <artifactId>webdrivermanager</artifactId>
+            <version>${webdrivermanager.version}</version>
+        </dependency>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- TestNG                                          -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testng.version}</version>
+        </dependency>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- REST Assured — Azure DevOps API calls           -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>rest-assured</artifactId>
+            <version>${rest-assured.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>json-path</artifactId>
+            <version>${rest-assured.version}</version>
+        </dependency>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- Extent Reports                                  -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>com.aventstack</groupId>
+            <artifactId>extentreports</artifactId>
+            <version>${extentreports.version}</version>
+        </dependency>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- Jackson JSON                                    -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- Log4j2                                          -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>${log4j.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-api</artifactId>
+            <version>${log4j.version}</version>
+        </dependency>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- Lombok                                          -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- Apache POI — Excel data-driven                 -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>${poi.version}</version>
+        </dependency>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!-- Commons IO — file/attachment utilities          -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>commons-io</groupId>
+            <artifactId>commons-io</artifactId>
+            <version>${commons-io.version}</version>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.12.1</version>
+                <configuration>
+                    <source>11</source>
+                    <target>11</target>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+                <configuration>
+                    <suiteXmlFiles>
+                        <suiteXmlFile>testng.xml</suiteXmlFile>
+                    </suiteXmlFiles>
+                    <testFailureIgnore>true</testFailureIgnore>
+                    <!-- All Azure + env settings injected here from pipeline -->
+                    <systemPropertyVariables>
+                        <env>${env}</env>
+                        <browser>${browser}</browser>
+                        <headless>${headless}</headless>
+                        <ado.org.url>${ado.org.url}</ado.org.url>
+                        <ado.project>${ado.project}</ado.project>
+                        <ado.pat>${ado.pat}</ado.pat>
+                        <ado.test.plan.id>${ado.test.plan.id}</ado.test.plan.id>
+                        <ado.test.run.name>${ado.test.run.name}</ado.test.run.name>
+                        <ado.enabled>${ado.enabled}</ado.enabled>
+                        <ado.bug.area.path>${ado.bug.area.path}</ado.bug.area.path>
+                        <ado.bug.iteration.path>${ado.bug.iteration.path}</ado.bug.iteration.path>
+                        <ado.bug.assigned.to>${ado.bug.assigned.to}</ado.bug.assigned.to>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<!--
+    testng.xml — ADO TestOps Suite Definition
+
+    Parallel execution: methods (3 threads)
+    Listener: TestNGListener wires Extent Reports + Azure DevOps
+
+    Run targets:
+      All tests:        mvn clean test
+      Smoke only:       mvn clean test -Dgroups=smoke
+      Regression only:  mvn clean test -Dgroups=regression
+      Different env:    mvn clean test -Denv=staging
+      With ADO sync:    mvn clean test -Dado.enabled=true -Dado.pat=xxxx
+-->
+<suite name="ADO TestOps Suite" verbose="1" parallel="methods" thread-count="3">
+
+    <listeners>
+        <listener class-name="com.ado.listener.TestNGListener"/>
+    </listeners>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- Smoke Tests                            -->
+    <!-- ══════════════════════════════════════ -->
+    <test name="Smoke Tests">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.ado.tests.LoginTest"/>
+        </classes>
+    </test>
+
+    <!-- ══════════════════════════════════════ -->
+    <!-- Regression Tests                       -->
+    <!-- ══════════════════════════════════════ -->
+    <test name="Regression Tests">
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.ado.tests.LoginTest"/>
+        </classes>
+    </test>
+
+</suite>
